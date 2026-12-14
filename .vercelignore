@@ -1,0 +1,24 @@
+# Never upload local environment/secrets to Vercel builds.
+.env
+.env.*
+.vercel
+.git
+node_modules
+.next
+
+# Repository-only assets not needed by `next build`.
+test-results
+playwright-report
+tests
+docs
+supabase
+scripts
+AGENTS.md
+CONTRIBUTING.md
+README.md
+SECURITY.md
+Dockerfile
+.dockerignore
+compose.yaml
+compose.local.yaml
+.github
