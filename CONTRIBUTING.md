@@ -100,7 +100,7 @@ Prefer existing dependencies and platform capabilities. For a new dependency, ex
 
 ## Licensing
 
-The repository does not currently include a code license file. Until maintainers add one, do not assume permission to redistribute the code outside the scope allowed by GitHub's Terms of Service; contributors should be aware that their contributions may later be released under the project license chosen by the maintainers. If you need a specific license for your use case, open an issue to discuss it.
+The source code is released under the [MIT License](LICENSE). By contributing, you agree that your contributions are provided under the same MIT License and that you have the right to submit them. Seeded/demo content is fictional and individual articles/experiments declare their own content licenses; third-party repositories and metadata remain their owners' property. No contributor license agreement is required for ordinary contributions.
 
 ## Questions
 

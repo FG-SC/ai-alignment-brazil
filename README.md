@@ -36,6 +36,7 @@ Mobile home (`390px`):
 - [Security, privacy and moderation](#security-privacy-and-moderation)
 - [Deployment](#deployment)
 - [Documentation](#documentation)
+- [License](#license)
 - [Known limitations and next steps](#known-limitations-and-next-steps)
 
 ## What is in Phase 1
@@ -325,6 +326,10 @@ Full step-by-step instructions, production checklist, email-template snippets fo
 - [Roadmap](docs/roadmap.md) — Phase 2/3 scope and the foundations already present.
 - [AGENTS.md](AGENTS.md) — repository conventions for coding agents and contributors.
 
+## License
+
+The source code in this repository is licensed under the [MIT License](LICENSE) (Copyright © 2026 Felipe Gabriel / FG-SC). Contributions are accepted under the same license. Seeded demonstration content is fictional and each article/experiment declares its own content license (e.g., CC BY 4.0); third-party GitHub repository metadata and linked repositories remain the property of their respective owners. Community guidelines, privacy policy and terms are operational documents and should be reviewed for your deployment.
+
 ## Known limitations and next steps
 
 - **Auth email language and cross-device links.** Local Supabase's default templates are in English and use PKCE confirmation links. The callback already accepts `token_hash` + `type` verification, so production can switch to token-hash templates (which work across devices) and localized templates using `.Data.language`; snippets and setup steps are documented in [docs/deployment.md](docs/deployment.md). Until that is configured, email confirmation is same-browser/PKCE and emails are in Supabase's default language.
@@ -335,4 +340,3 @@ Full step-by-step instructions, production checklist, email-template snippets fo
 - **Search.** Postgres full-text search is intentionally simple and exact-language; no external search engine, typo tolerance or cross-language semantic search. Sitemap reads at most 50 posts and will need pagination as the catalogue grows.
 - **Observability.** No analytics/error-tracking integration is bundled. Add Vercel/Supabase logs and a privacy-respecting error tracker before launch.
 - **Demo content.** The seeded people, articles, experiments, comments and reports are fictional and labelled as such; repository metadata, however, comes from real public GitHub repositories and is shown for demonstration. Review and replace demo content before a real public launch.
-- **Code license.** No license file has been selected for the repository. Choose one (e.g. MIT or Apache-2.0) with the community/legal stakeholders before publishing; seeded content uses Creative Commons licenses declared in the content itself.

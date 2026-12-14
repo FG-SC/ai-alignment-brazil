@@ -74,5 +74,5 @@ The schema already includes foundations (`bookmarks`, `experiment_evaluations`, 
 - Should authors be able to request a second review or appeal a sensitive decision in-product? If so, design a transparent, auditable path.
 - What identity/verification (if any) is appropriate to prevent sockpuppets and vote manipulation without excluding independent researchers?
 - How will Portuguese and English content/UI quality be maintained as the platform grows?
-- Legal entity, code license, content licensing defaults, data retention schedule and dispute process need decisions before public launch.
+- Legal entity, content licensing defaults, data retention schedule and dispute process need decisions before public launch (the source code is MIT-licensed; the demo/seed content declares its own Creative Commons licenses).
 - What is the long-term sustainability model (hosting costs, moderation time, grants)? The tech stack was chosen to stay lean (Supabase + Vercel free/low tiers initially, São Paulo regions).
