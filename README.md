@@ -69,7 +69,7 @@ These are intentionally **not** in the Phase 1 UI, in line with a strict MVP sco
 - Distinct "author" role: all members can publish; moderators and admins curate and moderate.
 - Rich-text/WYSIWYG editing; Markdown is the source format. Article image uploads other than avatar uploads; external image URLs are supported.
 - Admin editing of legal documents/guidelines through the UI (legal content lives in `messages/legal/*` and is versioned with the code).
-- Custom email template localisation (see [Known limitations and next steps](#known-limitations-and-next-steps)); production should configure custom SMTP and localized templates.
+- Branded, domain-verified email delivery: confirmation and recovery templates are localized and versioned under [`docs/email-templates/`](docs/email-templates/README.md), but the current deployment sends through a Gmail SMTP relay; a custom domain plus a dedicated provider (Resend/SES/Postmark) with SPF/DKIM/DMARC, and localized templates for the remaining Supabase notifications, remain follow-ups.
 
 ## Stack
 
@@ -316,7 +316,7 @@ See [docs/moderation.md](docs/moderation.md) for the community guidelines summar
 - **State:** production launched clean (no demo seed/fictional content and no demo accounts); the admin account is the maintainer's. The local seed is still available for development and the public demo screenshots above.
 - **Public contact:** `felipe.g.datascience@gmail.com` (used in the footer contact link and all legal pages; set via `NEXT_PUBLIC_CONTACT_EMAIL`).
 - **Auth:** GitHub OAuth is enabled and tested end-to-end: GitHub OAuth App **Alinhamento Brasil** (owner FG-SC), callback `https://kdiwvalygfhiyaaxkvvz.supabase.co/auth/v1/callback`, Supabase GitHub provider enabled, and `NEXT_PUBLIC_GITHUB_OAUTH_ENABLED=true` on Vercel. The maintainer's admin account is linked to GitHub user `FG-SC`; signing in with GitHub lands on the same account and preserves the admin role. Email/password sign-in remains available.
-- **Email:** custom SMTP is not yet configured. The Supabase project temporarily has email auto-confirmation enabled so email/password registration works; password recovery and verification emails depend on Supabase's default provider and must not be relied on until custom SMTP is configured (see below). GitHub OAuth sign-in does not depend on email delivery. The app code already supports token-hash confirmation links and localized templates.
+- **Email:** custom SMTP is configured (Gmail SMTP with an app password; sender `felipe.g.datascience@gmail.com`, sender name `Alinhamento Brasil`), and email confirmation is required for new email/password accounts (`mailer_autoconfirm=false`). Confirmation and recovery emails use localized token-hash templates versioned in [`docs/email-templates/`](docs/email-templates/README.md) and tested end-to-end from a fresh browser session; Supabase's email rate limit is set to 30/hour. Gmail is a pragmatic MVP relay while there is no custom domain: for scale and branding, migrate to a dedicated provider (Resend/SES/Postmark) on a verified domain with SPF/DKIM/DMARC. GitHub OAuth sign-in does not depend on email delivery.
 - **Auto-deploy:** connected. Vercel Git integration is linked to `FG-SC/ai-alignment-brazil` (production branch `main`), with the GitHub Login Connection configured and the Vercel GitHub App installed for this repository only. Pushes to `main` trigger production deployments; pull requests trigger preview deployments. Manual deploys remain available: `npx vercel deploy --prod --yes`.
 
 The generic managed-deployment path:
@@ -335,6 +335,7 @@ Full step-by-step instructions, production checklist, email-template snippets fo
 - [Security and privacy](docs/security.md) — threat model, authorization matrix, rate limits, uploads, secrets, LGPD, residual risks.
 - [Moderation](docs/moderation.md) — community rules, sensitive research, reports, admin actions and audit.
 - [Deployment](docs/deployment.md) — Supabase/Vercel provisioning, SMTP, OAuth, envs, migrations, go-live checklist, localization of auth emails.
+- [Auth email templates](docs/email-templates/README.md) — versioned localized token-hash templates for confirmation and recovery, plus testing and cache notes.
 - [Self-hosting with Docker](docs/self-hosting.md) — full-container operation with the app image and the official Supabase stack, TLS, backups and trade-offs.
 - [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) — how to contribute and report vulnerabilities privately.
 - [Testing](docs/testing.md) — how to run and extend unit, RLS and E2E tests; E2E prerequisites and reset guidance.
@@ -347,8 +348,8 @@ The source code in this repository is licensed under the [MIT License](LICENSE) 
 
 ## Known limitations and next steps
 
-- **Auth email language and cross-device links.** Local Supabase's default templates are in English and use PKCE confirmation links. The callback already accepts `token_hash` + `type` verification, so production can switch to token-hash templates (which work across devices) and localized templates using `.Data.language`; snippets and setup steps are documented in [docs/deployment.md](docs/deployment.md). Until that is configured, email confirmation is same-browser/PKCE and emails are in Supabase's default language.
-- **Email template localization is operational, not in the repo.** Custom SMTP and branded/localized email templates must be configured in Supabase Auth for production; the local stack uses Mailpit.
+- **Email delivery is still on a Gmail relay.** Confirmation and recovery emails are localized, token-hash based and tested across browser sessions, but production currently sends through Gmail SMTP with an app password because there is no custom domain. Move to a dedicated provider (Resend/SES/Postmark) with a verified sending domain and SPF/DKIM/DMARC before scale; the local stack uses Mailpit. The remaining Supabase notification templates (email change, magic link, reauthentication, security notifications) still use Supabase defaults.
+- **Supabase caches compiled email templates.** Changes to templates can take up to about ten minutes to appear; check Auth Logs for template parse errors, which make GoTrue fall back to its built-in template. The live templates are versioned in [`docs/email-templates/`](docs/email-templates/README.md); Supabase configuration remains the source of truth at runtime.
 - **No guidelines CMS.** Guidelines/privacy/terms are localized files in `messages/legal/`, versioned with code. Changing them requires a deploy. A small admin-managed legal page table would be a natural Phase 1.5 addition.
 - **Phase 2 features exist as schema only**: bookmarks, structured evaluations, replication/lineage relationships. No UI, writes or moderation flows are exposed for lineage yet.
 - **Media.** Only avatars can be uploaded. Article cover images are external URLs. The `content` bucket/policies are groundwork for future uploads.

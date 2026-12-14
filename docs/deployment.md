@@ -2,7 +2,7 @@
 
 This guide targets the recommended managed deployment. For a container-first/self-hosted setup, see [self-hosting.md](self-hosting.md); the app image and `compose.yaml` are the same in both paths.
 
-> **Current live deployment:** <https://ai-alignment-brazil.vercel.app> (Vercel team FG, functions in `gru1`) currently uses a Supabase project created in **`us-east-1`**, with GitHub OAuth enabled, GitHub ↔ Vercel auto-deploy connected, temporary email auto-confirmation (custom SMTP pending) and no demo seed. See ["Current public deployment"](../README.md#current-public-deployment) for caveats and follow-ups. For a new production deployment, prefer `sa-east-1` as described below.
+> **Current live deployment:** <https://ai-alignment-brazil.vercel.app> (Vercel team FG, functions in `gru1`) currently uses a Supabase project created in **`us-east-1`**, with GitHub OAuth enabled, GitHub ↔ Vercel auto-deploy connected, email confirmation enabled through a Gmail SMTP relay and localized token-hash templates, and no demo seed. See ["Current public deployment"](../README.md#current-public-deployment) for caveats and follow-ups. For a new production deployment, prefer `sa-east-1` and a domain-verified SMTP provider, as described below.
 
 The managed setup uses:
 
@@ -80,10 +80,13 @@ The built-in Supabase SMTP is intended for local development and is not adequate
 - Verify sending limits and bounce/complaint handling with your provider.
 - Test sign-up confirmation, resend confirmation, password recovery, and (if enabled) email change with real inboxes, including Gmail/Outlook spam placement.
 - Do not use the demo/local Mailpit in production; Mailpit is only for local E2E.
+- **Current live deployment:** for expediency without a branded domain, it relays through Gmail SMTP (`smtp.gmail.com:465`) using a Google app password, with `smtp_admin_email` set to the maintainer's Gmail address and an email rate limit of 30/hour. That is suitable for an MVP but not for high volume or a mature brand — migrate to a dedicated provider and verified domain. The app password lives only in Supabase Auth settings; revoke it in Google Account → Security → App passwords when rotating.
 
 ### 1.4 Localized, cross-device email templates (recommended)
 
 Local Supabase's default templates are English and link through `{{ .ConfirmationURL }}`, which uses PKCE in this app and therefore requires the same browser that started the flow. The callback route already supports `token_hash` + `type` verification, so production should switch to token-hash templates. This also enables localized bodies via user metadata.
+
+The current deployment's full, versioned templates (with inline styling and pt-BR/English branches) live in [`docs/email-templates/`](email-templates/README.md); apply those to Supabase Auth rather than copying the minimal snippets below. Supabase caches compiled templates for roughly ten minutes, so allow time after changing them and check Auth Logs for template parse errors (GoTrue silently falls back to its built-in template on parse errors).
 
 The app sets `language` (`pt-BR` or `en`) in `user_metadata` on sign-up and always sets `emailRedirectTo` to the app's `/auth/callback?next=...` URL. Therefore, in the confirmation template, link to `.RedirectTo` and append `token_hash` + `type`:
 
