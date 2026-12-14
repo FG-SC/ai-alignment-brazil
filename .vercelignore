@@ -1,24 +1,26 @@
 # Never upload local environment/secrets to Vercel builds.
 .env
 .env.*
-.vercel
-.git
+/.vercel
+/.git
 node_modules
-.next
+/.next
 
 # Repository-only assets not needed by `next build`.
-test-results
-playwright-report
-tests
-docs
-supabase
-scripts
-AGENTS.md
-CONTRIBUTING.md
-README.md
-SECURITY.md
-Dockerfile
-.dockerignore
-compose.yaml
-compose.local.yaml
-.github
+# Keep leading slashes: a bare `supabase` pattern would also exclude
+# `src/lib/supabase`, which the app needs at build/runtime.
+/test-results
+/playwright-report
+/tests
+/docs
+/supabase
+/scripts
+/AGENTS.md
+/CONTRIBUTING.md
+/README.md
+/SECURITY.md
+/Dockerfile
+/.dockerignore
+/compose.yaml
+/compose.local.yaml
+/.github
