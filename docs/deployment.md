@@ -2,6 +2,8 @@
 
 This guide targets the recommended managed deployment. For a container-first/self-hosted setup, see [self-hosting.md](self-hosting.md); the app image and `compose.yaml` are the same in both paths.
 
+> **Current live deployment:** <https://ai-alignment-brazil.vercel.app> (Vercel team FG, functions in `gru1`) currently uses a Supabase project created in **`us-east-1`**, with temporary email auto-confirmation and no demo seed. See ["Current public deployment"](../README.md#current-public-deployment) for caveats and follow-ups. For a new production deployment, prefer `sa-east-1` as described below.
+
 The managed setup uses:
 
 - **Supabase** project in **South America (São Paulo), `sa-east-1`** — [Supabase regions](https://supabase.com/docs/guides/platform/regions).
@@ -144,7 +146,7 @@ Set `GITHUB_TOKEN` server-side to a fine-grained token with public read access i
 ## 2. Vercel deployment
 
 1. Push the repository to GitHub/GitLab/Bitbucket (initialise git if needed).
-2. In Vercel, **Add New → Project**, import the repo. Framework preset: Next.js. Build command: `npm run build`; install command: `npm install`; output handled by Next.js. Use Node.js 22+ (Node 24 was used during development).
+2. In Vercel, **Add New → Project**, import the repo. Framework preset: Next.js. Build command: `npm run build`; install command: `npm install`; output handled by Next.js. Use Node.js 22+ (Node 24 was used during development). Git-triggered deployments require a GitHub Login Connection on the Vercel account; if you deploy via CLI first, connect GitHub in Vercel's account settings and run `npx vercel git connect` (the CLI will report the missing login connection otherwise). Manual CLI deploys work without it: `npx vercel deploy --prod --yes`.
 3. Set environment variables for Production (and Preview/Development as appropriate) before the first build:
    - `NEXT_PUBLIC_SUPABASE_URL` = `https://<project-ref>.supabase.co`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = publishable/anon key

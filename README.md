@@ -1,5 +1,10 @@
 # Alinhamento Brasil
 
+[![CI](https://github.com/FG-SC/ai-alignment-brazil/actions/workflows/ci.yml/badge.svg)](https://github.com/FG-SC/ai-alignment-brazil/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Live:** <https://ai-alignment-brazil.vercel.app> · **Repo:** <https://github.com/FG-SC/ai-alignment-brazil>
+
 Open infrastructure for the Brazilian AI Alignment / AI Safety community: a bilingual (pt-BR first, English second) platform to publish research articles and structured experiments, connect experiments to pinned GitHub repositories, discuss results, and moderate community-generated research responsibly.
 
 The working product name is **Alinhamento Brasil**; it is configurable through `NEXT_PUBLIC_SITE_NAME`. This repository is a working Phase 1 MVP — not a static mock-up — with a real Supabase/Postgres backend, Row Level Security, authentication, editorial workflows, moderation, search, LGPD account controls, automated tests, and deployment documentation.
@@ -304,7 +309,15 @@ See [docs/moderation.md](docs/moderation.md) for the community guidelines summar
 
 ## Deployment
 
-The short version:
+### Current public deployment
+
+- **App:** <https://ai-alignment-brazil.vercel.app> — Vercel team FG; functions in `gru1` (São Paulo) via [`vercel.json`](vercel.json).
+- **Backend:** Supabase Cloud project in **`us-east-1`**. The project was created in US East; for lower latency and data residency with a Brazilian audience, create a replacement project in `sa-east-1` and point the Vercel env vars at it (the app has no region-specific code).
+- **State:** production launched clean (no demo seed/fictional content and no demo accounts); the admin account is the maintainer's. The local seed is still available for development and the public demo screenshots above.
+- **Email:** custom SMTP is not yet configured. The Supabase project temporarily has email auto-confirmation enabled so sign-up/login work; password recovery and verification emails depend on Supabase's default provider and must not be relied on until custom SMTP is configured (see below). The app code already supports token-hash confirmation links and localized templates.
+- **Auto-deploy:** Vercel Git integration is not connected yet. Connect GitHub under Vercel account login connections, then run `npx vercel git connect` (or link the repo in the dashboard); until then, deploy with `npx vercel deploy --prod --yes` or `npx vercel --prod`.
+
+The generic managed-deployment path:
 
 1. Create a Supabase project in **South America (São Paulo), `sa-east-1`**; run `supabase link` + `supabase db push`; verify storage buckets and auth settings.
 2. Configure a **custom SMTP** provider in Supabase Auth (the built-in SMTP is for local development and not suitable for production deliverability), sender domain (SPF/DKIM/DMARC), auth redirect URLs, and production email templates.
