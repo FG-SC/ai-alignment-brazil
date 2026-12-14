@@ -314,6 +314,7 @@ See [docs/moderation.md](docs/moderation.md) for the community guidelines summar
 - **App:** <https://ai-alignment-brazil.vercel.app> — Vercel team FG; functions in `gru1` (São Paulo) via [`vercel.json`](vercel.json).
 - **Backend:** Supabase Cloud project in **`us-east-1`**. The project was created in US East; for lower latency and data residency with a Brazilian audience, create a replacement project in `sa-east-1` and point the Vercel env vars at it (the app has no region-specific code).
 - **State:** production launched clean (no demo seed/fictional content and no demo accounts); the admin account is the maintainer's. The local seed is still available for development and the public demo screenshots above.
+- **Public contact:** `felipe.g.datascience@gmail.com` (used in the footer contact link and all legal pages; set via `NEXT_PUBLIC_CONTACT_EMAIL`).
 - **Email:** custom SMTP is not yet configured. The Supabase project temporarily has email auto-confirmation enabled so sign-up/login work; password recovery and verification emails depend on Supabase's default provider and must not be relied on until custom SMTP is configured (see below). The app code already supports token-hash confirmation links and localized templates.
 - **Auto-deploy:** Vercel Git integration is not connected yet. Connect GitHub under Vercel account login connections, then run `npx vercel git connect` (or link the repo in the dashboard); until then, deploy with `npx vercel deploy --prod --yes` or `npx vercel --prod`.
 
