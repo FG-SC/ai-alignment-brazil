@@ -1,0 +1,58 @@
+name: ai-alignment-brazil
+
+# Production image of the Next.js app, configured through `.env.docker`.
+#
+# Local quick start (app joins the Supabase CLI Docker network via compose.local.yaml):
+#   npm run db:setup                 # Supabase + Auth + Storage + Mailpit containers via Supabase CLI
+#   Copy-Item .env.docker.example .env.docker
+#   npm run docker:local:up
+#
+# Hosted Supabase (base compose, no local overlay):
+#   Put the project URL/keys in `.env.docker`, set NEXT_PUBLIC_SITE_URL to the
+#   public HTTPS origin and NEXT_PUBLIC_DEMO_MODE=false, then rebuild:
+#   npm run docker:up
+#
+# Base compose can also reach a local Supabase CLI stack through
+# `host.docker.internal` (mapped below); the local overlay is preferred because
+# it talks to the gateway over the Supabase Docker network (`kong:8000`).
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?Set NEXT_PUBLIC_SUPABASE_URL in .env.docker}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?Set NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.docker}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_SITE_NAME: ${NEXT_PUBLIC_SITE_NAME:-Alinhamento Brasil}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-contato@exemplo.org}
+        NEXT_PUBLIC_DEMO_MODE: ${NEXT_PUBLIC_DEMO_MODE:-false}
+        NEXT_PUBLIC_GITHUB_OAUTH_ENABLED: ${NEXT_PUBLIC_GITHUB_OAUTH_ENABLED:-false}
+    image: ai-alignment-brazil:${IMAGE_TAG:-local}
+    env_file:
+      - .env.docker
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    init: true
+    restart: unless-stopped
+    security_opt:
+      - "no-new-privileges:true"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3

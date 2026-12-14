@@ -1,0 +1,2 @@
+# Static assets are served from this directory. Keep this file so the empty
+# folder is tracked and the Dockerfile can copy it in builds.

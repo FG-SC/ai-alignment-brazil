@@ -1,0 +1,29 @@
+# Local Docker overlay: join the Supabase CLI's Docker network and reach the
+# local Supabase gateway by its internal service alias (`kong:8000`), avoiding
+# host NAT/host.docker.internal round trips.
+#
+# Usage (backend must already be running via `npm run db:start` / `db:setup`):
+#   docker compose -f compose.yaml -f compose.local.yaml --env-file .env.docker up -d --build
+#   npm run docker:local:up
+#
+# For hosted Supabase or internet-facing self-hosting use the base compose.yaml
+# without this overlay.
+#
+# If you changed `project_id` in supabase/config.jsonc, override the network
+# name with SUPABASE_DOCKER_NETWORK=<supabase_network_<project_id>>.
+
+services:
+  web:
+    build:
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: http://kong:8000
+    environment:
+      NEXT_PUBLIC_SUPABASE_URL: http://kong:8000
+    networks:
+      default: {}
+      supabase: {}
+
+networks:
+  supabase:
+    external: true
+    name: ${SUPABASE_DOCKER_NETWORK:-supabase_network_ai-alignment-brazil}

@@ -1,0 +1,36 @@
+# Dependencies and build output are created inside the image.
+node_modules
+.next
+out
+coverage
+
+# Never bake local secrets or runtime env files into the image.
+.env
+.env.*
+!.env.example
+!.env.local.example
+!.env.docker.example
+
+# Local tooling, tests and docs are not needed to build the app.
+.git
+.gitignore
+AGENTS.md
+README.md
+CONTRIBUTING.md
+SECURITY.md
+docs
+tests
+test-results
+playwright-report
+tests/artifacts
+supabase
+scripts
+.github
+.vercel
+.idea
+.vscode
+
+# Local artifacts
+*.log
+*.tsbuildinfo
+.DS_Store
