@@ -2,7 +2,7 @@
 
 This guide targets the recommended managed deployment. For a container-first/self-hosted setup, see [self-hosting.md](self-hosting.md); the app image and `compose.yaml` are the same in both paths.
 
-> **Current live deployment:** <https://ai-alignment-brazil.vercel.app> (Vercel team FG, functions in `gru1`) currently uses a Supabase project created in **`us-east-1`**, with temporary email auto-confirmation and no demo seed. See ["Current public deployment"](../README.md#current-public-deployment) for caveats and follow-ups. For a new production deployment, prefer `sa-east-1` as described below.
+> **Current live deployment:** <https://ai-alignment-brazil.vercel.app> (Vercel team FG, functions in `gru1`) currently uses a Supabase project created in **`us-east-1`**, with GitHub OAuth enabled, GitHub ↔ Vercel auto-deploy connected, temporary email auto-confirmation (custom SMTP pending) and no demo seed. See ["Current public deployment"](../README.md#current-public-deployment) for caveats and follow-ups. For a new production deployment, prefer `sa-east-1` as described below.
 
 The managed setup uses:
 
