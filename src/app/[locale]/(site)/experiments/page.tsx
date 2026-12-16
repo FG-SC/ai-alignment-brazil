@@ -1,3 +1,4 @@
+import type {Metadata} from 'next';
 import {FlaskConical, Plus, X} from 'lucide-react';
 import {hasLocale} from 'next-intl';
 import {getTranslations} from 'next-intl/server';
@@ -18,6 +19,21 @@ import {Pagination} from '@/components/pagination';
 import {EmptyState} from '@/components/empty-state';
 import {Button, buttonVariants} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{locale: string}>;
+}): Promise<Metadata> {
+  const {locale} = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({locale, namespace: 'Experiments.listing'});
+  return {
+    title: t('title'),
+    description: t('description'),
+    alternates: {canonical: getPathname({locale, href: '/experiments'})},
+  };
+}
 
 function first(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;

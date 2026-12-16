@@ -1,5 +1,6 @@
 'use client';
 
+import {Code2} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import {signUpAction} from '@/actions/auth';
 import {Link} from '@/i18n/navigation';
@@ -11,8 +12,15 @@ import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
 import {FieldError} from '@/components/auth/field-error';
 
-export function RegisterForm({locale}: {locale: string}) {
+export function RegisterForm({
+  locale,
+  githubHref,
+}: {
+  locale: string;
+  githubHref?: string | null;
+}) {
   const t = useTranslations('Auth.register');
+  const tLogin = useTranslations('Auth.login');
   const tCommon = useTranslations('Common');
   const {state, pending, handleSubmit} = useServerActionForm(
     signUpAction.bind(null, locale),
@@ -133,6 +141,23 @@ export function RegisterForm({locale}: {locale: string}) {
           </Link>
         </p>
       </form>
+
+      {githubHref ? (
+        <>
+          <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-widest text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            {tLogin('or')}
+            <span className="h-px flex-1 bg-border" />
+          </div>
+          <a
+            href={githubHref}
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md border border-input bg-card text-sm font-medium text-foreground transition-colors hover:bg-muted"
+          >
+            <Code2 aria-hidden="true" className="h-4 w-4" />
+            {tLogin('github')}
+          </a>
+        </>
+      ) : null}
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         {t('alreadyAccount')}{' '}

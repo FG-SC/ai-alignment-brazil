@@ -6,6 +6,15 @@ import {switchLocalePath} from '@/i18n/switch-locale';
 import {routing, type AppLocale} from '@/i18n/routing';
 import {cn} from '@/lib/cn';
 
+function setLocaleCookie(nextLocale: AppLocale) {
+  const cookieConfig =
+    typeof routing.localeCookie === 'object' ? routing.localeCookie : null;
+  const cookieName = cookieConfig?.name || 'NEXT_LOCALE';
+  const maxAge = cookieConfig?.maxAge ?? 60 * 60 * 24 * 365;
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `${cookieName}=${encodeURIComponent(nextLocale)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`;
+}
+
 export function LocaleSwitcher({className}: {className?: string}) {
   const locale = useLocale() as AppLocale;
   const pathname = usePathname() || '/';
@@ -15,6 +24,8 @@ export function LocaleSwitcher({className}: {className?: string}) {
 
   function changeLocale(nextLocale: AppLocale) {
     if (nextLocale === locale) return;
+    setLocaleCookie(nextLocale);
+
     const query = window.location.search;
     const hash = window.location.hash;
     router.push(
