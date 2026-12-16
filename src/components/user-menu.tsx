@@ -1,4 +1,12 @@
-import {ChevronDown, LogOut, Settings, ShieldCheck, UserRound} from 'lucide-react';
+import {
+  ChevronDown,
+  FilePlus2,
+  FlaskConical,
+  LogOut,
+  Settings,
+  ShieldCheck,
+  UserRound,
+} from 'lucide-react';
 import {getTranslations} from 'next-intl/server';
 import {signOutAction} from '@/actions/auth';
 import {Link} from '@/i18n/navigation';
@@ -44,6 +52,21 @@ export async function UserMenu({
             @{username}
           </p>
         </div>
+        <div className="hairline my-1" />
+        <Link
+          href="/experiments/new"
+          className="flex items-center gap-2.5 rounded-sm px-3 py-2 text-sm text-secondary-foreground transition-colors hover:bg-muted"
+        >
+          <FlaskConical aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+          {t('newExperiment')}
+        </Link>
+        <Link
+          href="/articles/new"
+          className="flex items-center gap-2.5 rounded-sm px-3 py-2 text-sm text-secondary-foreground transition-colors hover:bg-muted"
+        >
+          <FilePlus2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+          {t('newArticle')}
+        </Link>
         <div className="hairline my-1" />
         <Link
           href={{pathname: '/people/[username]', params: {username}}}

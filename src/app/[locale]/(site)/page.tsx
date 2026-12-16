@@ -35,10 +35,9 @@ export default async function HomePage({
   const {tab: rawTab} = await searchParams;
   const activeTab = parseFeedTab(rawTab);
 
-  const [tHome, tCategories, tCommon] = await Promise.all([
+  const [tHome, tCategories] = await Promise.all([
     getTranslations({locale, namespace: 'Home'}),
     getTranslations({locale, namespace: 'Categories'}),
-    getTranslations({locale, namespace: 'Common'}),
   ]);
 
   const supabase = await createClient();
@@ -331,13 +330,19 @@ export default async function HomePage({
             />
           )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
-              href="/articles"
+              href="/experiments"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
             >
-              {tCommon('viewAll')}
-              <span className="sr-only">— {tHome('feed.title')}</span>
+              {tHome('featured.cta')}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/articles"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            >
+              {tHome('feed.viewAllArticles')}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
