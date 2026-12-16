@@ -1,4 +1,4 @@
-import type {Metadata} from 'next';
+import type {Metadata, ResolvingMetadata} from 'next';
 import {Pencil, ArrowLeft} from 'lucide-react';
 import {hasLocale} from 'next-intl';
 import {getTranslations} from 'next-intl/server';
@@ -175,11 +175,14 @@ const getArticleRecord = cache(async (slug: string): Promise<ArticleRecord | nul
   };
 });
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{locale: string; slug: string}>;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  {
+    params,
+  }: {
+    params: Promise<{locale: string; slug: string}>;
+  },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const {locale: rawLocale, slug} = await params;
   if (!hasLocale(routing.locales, rawLocale)) return {};
   const locale = rawLocale;
@@ -199,6 +202,13 @@ export async function generateMetadata({
     href: {pathname: '/articles/[slug]', params: {slug: record.slug}},
   });
 
+  const parentMetadata = await parent;
+  const previousOgImages = parentMetadata.openGraph?.images;
+  const previousTwitterImages = parentMetadata.twitter?.images;
+  const coverImage = record.article.cover_image_url
+    ? [{url: record.article.cover_image_url, alt: record.title}]
+    : null;
+
   return {
     title: record.title,
     description,
@@ -212,14 +222,13 @@ export async function generateMetadata({
       publishedTime: record.published_at ?? undefined,
       modifiedTime: record.updated_at,
       locale: record.language === 'pt-BR' ? 'pt_BR' : 'en_US',
-      images: record.article.cover_image_url
-        ? [{url: record.article.cover_image_url, alt: record.title}]
-        : undefined,
+      images: coverImage ?? previousOgImages,
     },
     twitter: {
       card: 'summary_large_image',
       title: record.title,
       description,
+      images: coverImage ?? previousTwitterImages,
     },
     robots: isPublic ? {index: true, follow: true} : {index: false, follow: false},
   };

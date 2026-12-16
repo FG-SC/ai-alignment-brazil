@@ -1,4 +1,4 @@
-import type {Metadata} from 'next';
+import type {Metadata, ResolvingMetadata} from 'next';
 import {
   ArrowLeft,
   Code2,
@@ -212,11 +212,14 @@ const getExperimentRecord = cache(
   },
 );
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{locale: string; slug: string}>;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  {
+    params,
+  }: {
+    params: Promise<{locale: string; slug: string}>;
+  },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const {locale: rawLocale, slug} = await params;
   if (!hasLocale(routing.locales, rawLocale)) return {};
   const locale = rawLocale;
@@ -237,6 +240,10 @@ export async function generateMetadata({
     href: {pathname: '/experiments/[slug]', params: {slug: record.slug}},
   });
 
+  const parentMetadata = await parent;
+  const previousOgImages = parentMetadata.openGraph?.images;
+  const previousTwitterImages = parentMetadata.twitter?.images;
+
   return {
     title: record.title,
     description,
@@ -250,11 +257,13 @@ export async function generateMetadata({
       publishedTime: record.published_at ?? undefined,
       modifiedTime: record.updated_at,
       locale: record.language === 'pt-BR' ? 'pt_BR' : 'en_US',
+      images: previousOgImages,
     },
     twitter: {
       card: 'summary_large_image',
       title: record.title,
       description,
+      images: previousTwitterImages,
     },
     robots: isPublic ? {index: true, follow: true} : {index: false, follow: false},
   };
