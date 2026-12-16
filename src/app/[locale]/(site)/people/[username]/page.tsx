@@ -1,4 +1,4 @@
-import type {Metadata} from 'next';
+import type {Metadata, ResolvingMetadata} from 'next';
 import {
   Building2,
   CalendarDays,
@@ -88,11 +88,14 @@ const getProfileRecord = cache(
   },
 );
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{locale: string; username: string}>;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  {
+    params,
+  }: {
+    params: Promise<{locale: string; username: string}>;
+  },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const {locale: rawLocale, username} = await params;
   if (!hasLocale(routing.locales, rawLocale)) return {};
   const locale = rawLocale;
@@ -112,6 +115,10 @@ export async function generateMetadata({
     href: {pathname: '/people/[username]', params: {username: profile.username}},
   });
 
+  const parentMetadata = await parent;
+  const previousOgImages = parentMetadata.openGraph?.images;
+  const previousTwitterImages = parentMetadata.twitter?.images;
+
   return {
     title,
     description,
@@ -122,11 +129,13 @@ export async function generateMetadata({
       description,
       url: path,
       username: profile.username,
+      images: previousOgImages,
     },
     twitter: {
       card: 'summary',
       title,
       description,
+      images: previousTwitterImages,
     },
     robots: profile.deleted_at
       ? {index: false, follow: false}

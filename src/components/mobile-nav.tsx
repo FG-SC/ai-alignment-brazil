@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  FilePlus2,
   FileText,
   FlaskConical,
   LogOut,
@@ -114,6 +115,22 @@ export function MobileNav({
           <div className="mt-6 flex flex-col gap-2">
             {isSignedIn ? (
               <>
+                <Link
+                  href="/experiments/new"
+                  onClick={close}
+                  className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  <FlaskConical aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+                  {t('newExperiment')}
+                </Link>
+                <Link
+                  href="/articles/new"
+                  onClick={close}
+                  className="flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  <FilePlus2 aria-hidden="true" className="h-4 w-4 text-muted-foreground" />
+                  {t('newArticle')}
+                </Link>
                 {username ? (
                   <Link
                     href={{pathname: '/people/[username]', params: {username}}}

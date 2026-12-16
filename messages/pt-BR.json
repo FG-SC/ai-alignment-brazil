@@ -45,6 +45,8 @@
     "guidelines": "Diretrizes",
     "signIn": "Entrar",
     "signUp": "Criar conta",
+    "newExperiment": "Novo experimento",
+    "newArticle": "Novo artigo",
     "profile": "Meu perfil",
     "settings": "Configurações",
     "admin": "Administração",
@@ -111,7 +113,8 @@
         "editors": "Escolha dos editores"
       },
       "empty": "Ainda não há publicações públicas nesta seleção.",
-      "cta": "Explorar o acervo"
+      "cta": "Explorar o acervo",
+      "viewAllArticles": "Ver todos os artigos"
     },
     "areas": {
       "eyebrow": "Áreas de pesquisa",

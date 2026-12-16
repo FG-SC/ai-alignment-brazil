@@ -28,6 +28,15 @@ export default async function RegisterPage({
   if (session.user) redirect(getPathname({locale, href: '/'}));
 
   const t = await getTranslations({locale, namespace: 'Auth.register'});
+  const githubEnabled = process.env.NEXT_PUBLIC_GITHUB_OAUTH_ENABLED === 'true';
+  const oauthQuery = new URLSearchParams({
+    provider: 'github',
+    locale,
+    next: getPathname({locale, href: '/'}),
+  });
+  const githubHref = githubEnabled
+    ? `/auth/oauth?${oauthQuery.toString()}`
+    : null;
 
   return (
     <div className="page-shell py-14 sm:py-20">
@@ -39,7 +48,7 @@ export default async function RegisterPage({
           {t('description')}
         </p>
         <div className="mt-7 rounded-lg border border-border bg-card p-5 shadow-subtle sm:p-7">
-          <RegisterForm locale={locale} />
+          <RegisterForm locale={locale} githubHref={githubHref} />
         </div>
       </div>
     </div>

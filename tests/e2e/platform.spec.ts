@@ -103,6 +103,15 @@ test('language switch keeps the page and mobile navigation works', async ({page}
   await page.getByRole('button', {name: 'PT', exact: true}).click();
   await page.waitForURL('**/artigos/quando-a-recusa-vira-direcao', {timeout: 30_000});
 
+  // Landing directly on /en sets NEXT_LOCALE=en; switching to PT must update
+  // the cookie so middleware does not bounce the visitor back to /en.
+  await page.goto('/en/articles/quando-a-recusa-vira-direcao', {waitUntil: 'networkidle'});
+  await page.getByRole('button', {name: 'PT', exact: true}).click();
+  await page.waitForURL('**/artigos/quando-a-recusa-vira-direcao', {timeout: 30_000});
+  await page.reload({waitUntil: 'networkidle'});
+  await expect(page).toHaveURL(/\/artigos\/quando-a-recusa-vira-direcao$/);
+  await expect(page.getByRole('link', {name: 'Artigos', exact: true}).first()).toBeVisible();
+
   await page.setViewportSize({width: 390, height: 844});
   await page.goto('/', {waitUntil: 'networkidle'});
   const overflow = await page.evaluate(

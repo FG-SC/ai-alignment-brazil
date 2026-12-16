@@ -45,6 +45,8 @@
     "guidelines": "Guidelines",
     "signIn": "Sign in",
     "signUp": "Create account",
+    "newExperiment": "New experiment",
+    "newArticle": "New article",
     "profile": "My profile",
     "settings": "Settings",
     "admin": "Administration",
@@ -111,7 +113,8 @@
         "editors": "Editors’ picks"
       },
       "empty": "There are no public publications in this selection yet.",
-      "cta": "Explore the archive"
+      "cta": "Explore the archive",
+      "viewAllArticles": "View all articles"
     },
     "areas": {
       "eyebrow": "Research areas",

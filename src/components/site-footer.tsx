@@ -3,7 +3,7 @@ import {getTranslations} from 'next-intl/server';
 import {Link} from '@/i18n/navigation';
 import type {AppLocale} from '@/i18n/routing';
 import {getSessionContext} from '@/lib/auth';
-import {getSiteName} from '@/lib/supabase/config';
+import {getSiteName, isDemoMode} from '@/lib/supabase/config';
 import {contactEmail} from '@/lib/site';
 
 export async function SiteFooter({locale}: {locale: AppLocale}) {
@@ -12,6 +12,7 @@ export async function SiteFooter({locale}: {locale: AppLocale}) {
     getSessionContext(),
   ]);
   const siteName = getSiteName();
+  const demoMode = isDemoMode();
   const signedIn = Boolean(session.user && session.profile);
   const year = new Date().getFullYear();
   const email = contactEmail();
@@ -158,7 +159,9 @@ export async function SiteFooter({locale}: {locale: AppLocale}) {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border pt-5 text-xs leading-5 text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-2xl text-pretty">{t('demoNotice')}</p>
+          {demoMode ? (
+            <p className="max-w-2xl text-pretty">{t('demoNotice')}</p>
+          ) : null}
           <p className="shrink-0">
             {t('rights', {year, siteName})}
           </p>

@@ -1,3 +1,4 @@
+import type {Metadata} from 'next';
 import {FlaskConical, Plus, X} from 'lucide-react';
 import {hasLocale} from 'next-intl';
 import {getTranslations} from 'next-intl/server';
@@ -13,10 +14,25 @@ import {
 import {mapPublicPostCards, type PublicPostCardRow} from '@/lib/post-cards';
 import {createClient} from '@/lib/supabase/server';
 import {ExperimentCard} from '@/components/post-card';
+import {AutoSubmitSelect} from '@/components/auto-submit-select';
 import {Pagination} from '@/components/pagination';
 import {EmptyState} from '@/components/empty-state';
 import {Button, buttonVariants} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{locale: string}>;
+}): Promise<Metadata> {
+  const {locale} = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({locale, namespace: 'Experiments.listing'});
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
 
 function first(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
@@ -176,7 +192,7 @@ export default async function ExperimentsPage({
             <span className="text-xs font-medium text-muted-foreground">
               {t('categoryLabel')}
             </span>
-            <select
+            <AutoSubmitSelect
               name="category"
               defaultValue={category ?? ''}
               className="h-9 w-full rounded-md border border-input bg-card px-3 pr-8 text-sm text-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
@@ -187,14 +203,14 @@ export default async function ExperimentsPage({
                   {tCategories(`${item}.name`)}
                 </option>
               ))}
-            </select>
+            </AutoSubmitSelect>
           </label>
 
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-muted-foreground">
               {t('stageLabel')}
             </span>
-            <select
+            <AutoSubmitSelect
               name="stage"
               defaultValue={stage ?? ''}
               className="h-9 w-full rounded-md border border-input bg-card px-3 pr-8 text-sm text-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
@@ -205,21 +221,21 @@ export default async function ExperimentsPage({
                   {tStages(item)}
                 </option>
               ))}
-            </select>
+            </AutoSubmitSelect>
           </label>
 
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-muted-foreground">
               {t('sortLabel')}
             </span>
-            <select
+            <AutoSubmitSelect
               name="sort"
               defaultValue={sort}
               className="h-9 w-full rounded-md border border-input bg-card px-3 pr-8 text-sm text-foreground focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
             >
               <option value="recent">{t('sortRecent')}</option>
               <option value="popular">{t('sortPopular')}</option>
-            </select>
+            </AutoSubmitSelect>
           </label>
 
           <Button type="submit" variant="outline" size="sm" className="h-9">
